@@ -1,0 +1,18 @@
+Full Name : Abdelhamid Ahmed Abdelhamid
+Student Id : 2025003702
+Section : S6
+Question : 1
+
+
+
+        LXI  H, 2500H   ; HL -> first number
+        MOV  A, M       ; A = [2500H]
+        INX  H          ; HL -> 2501H
+        ADD  M          ; A = A + [2501H], CY set if carry
+        INX  H          ; HL -> 2502H
+        MOV  M, A       ; store sum at 2502H
+        MVI  A, 00H     ; A = 0 (MVI doesn't change flags)
+        ACI  00H        ; A = 0 + 0 + CY -> A = carry (00H or 01H)
+        INX  H          ; HL -> 2503H
+        MOV  M, A       ; store carry at 2503H
+        HLT
